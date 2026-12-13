@@ -1,0 +1,12 @@
+.venv
+venv
+.git
+.env
+*.db
+*.db-shm
+*.db-wal
+frontend
+tests
+frontend-react/node_modules
+__pycache__
+.pytest_cache
