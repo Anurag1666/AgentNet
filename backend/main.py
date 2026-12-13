@@ -159,6 +159,15 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def strip_api_prefix(request: Request, call_next):
+    """Allow both /endpoint and /api/endpoint (used by Vercel rewrites)."""
+    path = request.scope.get("path", "")
+    if path == "/api" or path.startswith("/api/"):
+        request.scope["path"] = path[4:] or "/"
+    return await call_next(request)
+
+
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     """Return structured JSON for unexpected server errors."""
